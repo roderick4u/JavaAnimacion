@@ -1,0 +1,39 @@
+import java.awt.Image;
+import java.io.File;
+import java.io.IOException;
+import javax.imageio.ImageIO;
+import uwcse.graphics.GWindow;
+import uwcse.graphics.ImageShape;
+
+/**
+ * Este metodo sirve para extraer una imagen de la carpeta de imagenes y crea el
+ * fondo que sera utilizado en el trailer
+ *
+ * 
+ */
+public class Fondomatrix {
+
+    public Fondomatrix(int x, int y) throws IOException {
+        try {
+            _FondoP = ImageIO.read(this.getClass().getClassLoader().getResource("imagenes" + File.separator + Fondo));
+            _fondo = new ImageShape(_FondoP, x, y);
+        } catch (IOException ex) {
+            ex.printStackTrace();
+        }
+    }
+
+    /**
+     * Este metodo añade el fondo a la pantalla
+     *
+     * 
+     */
+    public void ponerFondo(GWindow w) {
+
+        _fondo.addTo(w);
+    }
+
+    private String Fondo = "FondoAzotea.jpg";
+    private Image _FondoP;
+    private ImageShape _fondo;
+}
+
